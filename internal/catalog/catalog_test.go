@@ -126,7 +126,8 @@ func TestResolve(t *testing.T) {
 	wantProblems := []Problem{
 		{Catalog: srv.URL + "/missing.json", Message: "The server answered 404 Not Found."},
 		{Catalog: srv.URL + "/not-a-catalog.json", Message: "The response isn't an AI Catalog: it has no specVersion."},
-		{Catalog: top, Message: `"empty" has neither a URL nor a card.`},
+		// ai-catalog-go derives the display name using the urn:air name grammar.
+		{Catalog: top, Message: `"a2a" has neither a URL nor a card.`},
 	}
 	if diff := cmp.Diff(wantProblems, got.Problems); diff != "" {
 		t.Errorf("problems (-want +got):\n%s", diff)

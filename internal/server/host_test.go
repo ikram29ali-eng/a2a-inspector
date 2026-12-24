@@ -47,6 +47,8 @@ type relayLLM struct {
 
 func (m *relayLLM) Name() string { return "relay" }
 
+func (m *relayLLM) Capabilities() model.Capabilities { return model.Capabilities{} }
+
 func (m *relayLLM) GenerateContent(_ context.Context, req *model.LLMRequest, _ bool) iter.Seq2[*model.LLMResponse, error] {
 	m.mu.Lock()
 	m.calls++
@@ -88,6 +90,8 @@ func newBlockingLLM() *blockingLLM {
 }
 
 func (m *blockingLLM) Name() string { return "blocking" }
+
+func (m *blockingLLM) Capabilities() model.Capabilities { return model.Capabilities{} }
 
 func (m *blockingLLM) GenerateContent(ctx context.Context, _ *model.LLMRequest, _ bool) iter.Seq2[*model.LLMResponse, error] {
 	return func(yield func(*model.LLMResponse, error) bool) {
