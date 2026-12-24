@@ -1215,6 +1215,8 @@ describe('App', () => {
     /** The editor panel, once the editor in it has loaded. */
     async function editorPanel() {
       await screen.findByRole('button', { name: 'Close editor' });
+      // The loading fallback also has a close button; wait for CodeMirror itself.
+      await waitFor(() => expect(document.querySelector('.card-editor')?.shadowRoot?.querySelector('.cm-editor')).toBeTruthy());
       return screen.getByRole('region', { name: 'Card editor' });
     }
 
